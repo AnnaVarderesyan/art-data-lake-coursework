@@ -1,4 +1,3 @@
-
 import os
 import json
 import hashlib
@@ -236,12 +235,6 @@ def process_artwork(item):
 
     return True
 
-
-# --------------------------------------------------
-# 9. AZURE DATA LAKE UPLOAD
-# --------------------------------------------------
-
-
 def upload_directory_to_adls():
 
     connection_string = os.getenv("AZURE_STORAGE_CONNECTION_STRING")
@@ -351,11 +344,6 @@ def upload_directory_to_adls():
 
     return failed == 0
 
-
-# --------------------------------------------------
-# 10. MAIN FUNCTION
-# --------------------------------------------------
-
 def main():
 
     started_at = time.time()
@@ -458,11 +446,6 @@ def main():
     else:
 
         print("Local mode: Azure upload was not started.")
-
-
-# --------------------------------------------------
-# 11. PROGRAM ENTRY POINT
-# --------------------------------------------------
 
 if __name__ == "__main__":
 
