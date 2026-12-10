@@ -291,41 +291,21 @@ def upload_directory_to_adls():
             content = local_path.read_bytes()
 
             if file_client.exists():
-                properties = file_client.get_file_properties()
+                old_content = file_client.download_file().readall()
 
-                if properties.size == len(content):
+                if calculate_sha256(old_content) == calculate_sha256(content):
                     skipped += 1
                 else:
-                    file_client.delete_file()
-                    file_client.create_file()
-
-                    if content:
-                        file_client.append_data(
-                            data=content,
-                            offset=0,
-                            length=len(content)
-                        )
-                    file_client.flush_data(len(content))
+                    file_client.upload_data(content, overwrite=True)
                     uploaded += 1
-
             else:
-                file_client.create_file()
-
-                if content:
-                    file_client.append_data(
-                        data=content,
-                        offset=0,
-                        length=len(content)
-                    )
-
-                file_client.flush_data(len(content))
+                file_client.upload_data(content, overwrite=False)
                 uploaded += 1
-
-            logging.info("%s processed", relative_path)
 
         except Exception:
             failed += 1
             logging.exception("%s upload failed", relative_path)
+        
 
         if index % 50 == 0 or index == total:
             print(
